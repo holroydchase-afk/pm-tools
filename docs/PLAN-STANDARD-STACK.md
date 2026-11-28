@@ -1,6 +1,6 @@
 # Plan: convert every storefront product to the standard stack
 
-Chase, Nov 28: convert all products, one at a time, to Building Blocks, React, TypeScript and the backends that fit (Supabase, Expo, Backblaze), and do not veer from the plan until it is done. This is the studio's single focus. Status: **proposed, order awaiting Chase's tap** (decision card in the thread).
+Chase, Nov 28: convert all products, one at a time, to Building Blocks, React, TypeScript and the backends that fit (Supabase, Expo, Backblaze), and do not veer from the plan until it is done. This is the studio's single focus. Status: **on hold** (Chase, Nov 28: "Let Hearth finish its work, then we will reassess"). Nothing starts until Chase reassesses; the order below is a proposal, not approved.
 
 Builds on `plans/2026-11-25-react-migration-plan.md` and `-phases.md` (Phase 1, 6, 7, 9), `audit/2026-11-27-industry-standards-gap-list.md`, `audit/2026-11-24-architect-building-blocks.md` and the `building-blocks` repo (PRs 1 to 3 merged). Nothing here redoes those; it puts them in one serial order with a done test each.
 
