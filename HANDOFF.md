@@ -3,7 +3,7 @@
 stage: live
 goal: agent-team
 milestone: PMT-M3
-now: Studio Console hidden (Nov 18, PR open); before that Studio standard (Nov 1): ONBOARDING project-instructions block points at studio-agents docs/studio-standard.md; intakes filed in 6 product repos
+now: Standard-stack conversion plan proposed (docs/PLAN-STANDARD-STACK.md), awaiting Chase on the order; before that Studio Console hidden (Nov 18, PR open); before that Studio standard (Nov 1): ONBOARDING project-instructions block points at studio-agents docs/studio-standard.md; intakes filed in 6 product repos
 next: Product repos add the status header from their intake issues; Chase merges the portfolio PR
 waiting_on_chase:
   - Paste the ONBOARDING project-instructions block into each of the 7 projects once (Studio standard)
@@ -15,6 +15,13 @@ blockers:
 _Read this before starting work on this repo. Update it in the same commit whenever you make progress._
 
 Updated: 2026-11-19 (board sweep of old threads; Studio standard: ONBOARDING paste points at studio-agents docs/studio-standard.md; ONBOARDING: cloud setup-script line merged; PR queue rule: PR QUEUE block in the project-instructions paste and STUDIO-STATUS; intro by role in TONE; Studio Console PMT-M3 scoped in PLAN.md; demo banner standard DEMO-BAR: slim Demo bar with a push-down drawer; intakes as GitHub issues, docs/INTAKE.md; story-keeper agent in ONBOARDING and the project-instructions paste; STACK.md: Role Radar on TypeScript; open-PR cleanup; STUDIO-STATUS refreshed; shared messenger library STU-DEC-1, AGPL-3.0, merged; security audit and kit merged; TypeScript: scripts and tests are .ts; studio refresh: agents by default in this repo; ONBOARDING: agents forced by CI, one refresh paste for every product; studio architect agent: ONBOARDING row, STACK.md gate; STACK.md: API row with GraphQL as an option; STUDIO-STATUS: Role Radar and Hearth demos, ccwatts intake, Charlie and Crew Clock; night shift: demo bar rename, 44px back link)
+
+## Standard-stack conversion plan (Nov 28)
+- Chase: convert all storefront products, in series, to Building Blocks, React, TypeScript and Supabase/Expo/Backblaze where they fit, and do not veer until done. Done: `docs/PLAN-STANDARD-STACK.md` (SS-1..7 done test, order, per-product scope and done test, effort 23 to 32 agent days). Order proposed: Building Blocks, Hearth, dad app, MVP-o-matic, ccwatts, pm-tools tools, studio-agents, portfolio site last. Hidden products untouched.
+- In progress: waiting for Chase's tap on the order (decision card in the thread).
+- Exact next step: on approval, start step 0 (finish Building Blocks: building-blocks issue 4 queue, then `create-app` and a minimal `/web` tokens layer) and set `next:` in this file's status header.
+- Decisions to review: order; dad app first-release scope and repo name; which pm-tools tools stay visible.
+- Portfolio / public presence: none. Docs only.
 
 ## Stop intakes stacking up (Nov 27)
 - Chase: "How do we prevent them from stacking up like this" (23 open). Done: closed 5 superseded or moot portfolio intakes (#49, #55, #97, #98, #99) with comments; added four rules to docs/INTAKE.md (supersede means close, audits are reports, portfolio intakes batch into one PR per night, the Intake check closes done or moot items and labels stale after 7 days).
