@@ -63,7 +63,7 @@ Real dependencies that stay: `create-app` before the dad app UI; `/chat` before 
 7. Defer polish that blocks nobody: device proof of 48 pt, every-theme contrast sweeps, a public Storybook.
 8. Trim pm-tools to the kept tools only.
 
-**Guardrails (the Nov 25 lesson: too fast and too broad failed):** at most 3 lanes; at most 2 open PRs per lane; no new ideas enter (they go to the ideas list); each lane ends on its done test, not on a date; merge on green daily.
+**Guardrails (the Nov 25 lesson: too fast and too broad failed):** at most 3 lanes; at most 2 open PRs per lane; no new ideas enter (they go to the ideas list); each lane ends on its done test, not on a date; merge on green daily. Pace: lanes start staggered, no bursts of pushes or PRs, one re-run of a failed workflow at most (Chase, Nov 20: no repeat GitHub suspension).
 
 ## Per product: scope and done test
 
