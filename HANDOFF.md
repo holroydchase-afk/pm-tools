@@ -3,7 +3,7 @@
 stage: live
 goal: agent-team
 milestone: PMT-M3
-now: Standard-stack conversion plan drafted (docs/PLAN-STANDARD-STACK.md), reassessed Nov 28, order awaiting approval; before that Studio Console hidden (Nov 18, PR open); before that Studio standard (Nov 1): ONBOARDING project-instructions block points at studio-agents docs/studio-standard.md; intakes filed in 6 product repos
+now: Standard-stack conversion plan drafted (docs/PLAN-STANDARD-STACK.md), approved Nov 28 (3 lanes); before that Studio Console hidden (Nov 18, PR open); before that Studio standard (Nov 1): ONBOARDING project-instructions block points at studio-agents docs/studio-standard.md; intakes filed in 6 product repos
 next: Product repos add the status header from their intake issues; Chase merges the portfolio PR
 waiting_on_chase:
   - Paste the ONBOARDING project-instructions block into each of the 7 projects once (Studio standard)
@@ -19,8 +19,8 @@ Updated: 2026-11-19 (board sweep of old threads; Studio standard: ONBOARDING pas
 ## Standard-stack conversion plan (Nov 28)
 - Chase: convert all storefront products, in series, to Building Blocks, React, TypeScript and Supabase/Expo/Backblaze where they fit, and do not veer until done. Done: `docs/PLAN-STANDARD-STACK.md` (SS-1..7 done test, order, per-product scope and done test, effort 23 to 32 agent days). Order proposed: Building Blocks, Hearth, dad app, MVP-o-matic, ccwatts, pm-tools tools, studio-agents, portfolio site last. Hidden products untouched.
 - Reassessed (Chase, Nov 28, with the Building Blocks rules pasted): order unchanged, not yet approved. Step 0 shrinks to 2 to 3 days (building-blocks is through PR 16: state patterns, object store, tiles, media pieces on main; kit gaps, parseStored, withTimeout, fake backend, create-app remain). ccwatts no longer needs a web layer (tokens.json and themes.css exist). Total 20 to 28 days. Step 1 waits for Chase to say Hearth is done.
-- Parallel option added (Chase, Nov 28): lanes A building-blocks, B Hearth, C studio CI template then ccwatts, pm-tools, site, D dad app spec and backend then app then MVP-o-matic. Critical path 10 to 12 days (about 2 weeks); max 3 lanes, 2 open PRs each. Awaiting run-mode choice (serial, 2 lanes, 3 lanes).
-- Exact next step: Chase approves the order, then start step 0 (finish Building Blocks: building-blocks issue 4 queue, then `create-app` and a minimal `/web` tokens layer) and set `next:` in this file's status header.
+- Parallel option added (Chase, Nov 28): lanes A building-blocks, B Hearth, C studio CI template then ccwatts, pm-tools, site, D dad app spec and backend then app then MVP-o-matic. Critical path 10 to 12 days (about 2 weeks); max 3 lanes, 2 open PRs each. APPROVED (Chase, Nov 28): 3 lanes, same plan. Next: coordinator starts threads for lanes A, C, D; lane B waits for Chase to say Hearth is done.
+- Exact next step: start the lane threads A (building-blocks), C (CI template, ccwatts), D (dad app spec and Supabase schema) (finish Building Blocks: building-blocks issue 4 queue, then `create-app` and a minimal `/web` tokens layer) and set `next:` in this file's status header.
 - Decisions to review: order; dad app first-release scope and repo name; which pm-tools tools stay visible.
 - Portfolio / public presence: none. Docs only.
 
