@@ -4,6 +4,8 @@ _The one living page for "where is everything, and what's next". Chase never has
 
 _Last audited: 2026-11-19 (ideas list swept against old threads 2026-11-19), from each repo's HANDOFF.md, README, open PRs and review docs. "Verified" means read in the repo; nothing was run for this audit. Stage words only, no product dates (Chase, Nov 19)._
 
+**Current focus (Nov 28):** convert every storefront product to the standard stack, one at a time: [docs/PLAN-STANDARD-STACK.md](docs/PLAN-STANDARD-STACK.md). New ideas wait in the ideas list until it is done.
+
 ## How to use it
 - **Chase:** ask "what's the plan for X" or "where are we on X". The answer comes from this page.
 - **Threads:** before starting a plan, search this page. Found a row or idea: continue it and say so. Finished something: update the row (Exists, Needs work, Last reviewed) and the idea's status.
