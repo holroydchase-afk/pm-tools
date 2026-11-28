@@ -34,7 +34,36 @@ Builds on `plans/2026-11-25-react-migration-plan.md` and `-phases.md` (Phase 1, 
 | 6 | **studio-agents** | Infrastructure that already mostly passes; closes its own gaps (tsconfig, Prettier, pinned Actions). | S |
 | 7 | **Portfolio site** | The page recruiters see first. Chase said not before Monday Nov 30, behind the release train, and it should show finished products. | M |
 
-Serial rule: step N+1 does not start until step N's done test passes. Chase can reorder only through a decision card.
+Step order is the priority order. Run mode (serial or up to three lanes) is below; within a lane, step N+1 waits for step N's done test. Chase can reorder only through a decision card.
+
+## Run in parallel (Chase, Nov 28: "recommend ways to run in parallel and expedite")
+
+Serial was Chase's first ask; the dependency map shows only a few real dependencies, so three lanes can run at once without the pile-up that hurt before. Each lane is its own repo and thread, so nothing collides. Lanes talk only through building-blocks `intake` issues (the existing rule), never by editing each other's repos.
+
+| Lane | Repo | Work, in order | Starts | Days |
+|---|---|---|---|---|
+| A | `building-blocks` | finish (kit gaps, `parseStored`, `withTimeout`, fake backend, `create-app` first, so others can build on it) then `/chat` | now | 5 |
+| B | `hearth` | import batch 1 (blocks already on main: tiles, BottomSheet, state patterns, errors, upload store), then batch 2 (kit gaps as they land), then lint zero, `expo-doctor`, Prettier | when Chase says Hearth is done | 3 to 4 |
+| C | `studio-agents`, `ccwatts`, `pm-tools`, site | one shared CI template (ESLint, Prettier, gitleaks, CodeQL, audit, SHA-pinned Actions) so new repos start compliant, then ccwatts React playground, pm-tools tools, portfolio last | now | 8 to 10 |
+| D | dad app, then `studio-agents` | spec and Supabase schema with RLS tests first (no UI, so no wait), app UI on `create-app` once lane A ships it, then MVP-o-matic templates and `/chat` hook | spec now | 9 to 11 |
+
+Why it works: ccwatts needs only tokens already on main; the dad app's backend and spec need no UI library; Hearth can import what exists now and use a thin wrapper for anything not built yet (Building Blocks rule 2); the CI template is built once instead of per repo.
+
+Real dependencies that stay: `create-app` before the dad app UI; `/chat` before the MVP-o-matic hook; Hearth finishing before its import; portfolio last and on Chase's go.
+
+**Wall clock:** about 10 to 12 working days on the critical path (A, then D) instead of 20 to 28, so roughly 2 weeks. Agent effort stays about the same; only the waiting shrinks.
+
+**Ways to expedite**
+1. Ship `create-app` early in lane A, ahead of the kit gaps, so lane D is not waiting.
+2. Hearth imports in two batches instead of one big re-diff.
+3. Build the CI template once and sync it into every repo.
+4. Do the dad app spec and Supabase schema now, before the UI exists.
+5. Batch Chase's decisions into one card set each evening, and batch live-gated merges (Hearth `app/**`, ccwatts Pages, site) into one release run, so his hour a night is never the bottleneck.
+6. Review only where it earns its time: ux-reviewer on UI changes, privacy-security where data moves, qa-tdd 3x everywhere.
+7. Defer polish that blocks nobody: device proof of 48 pt, every-theme contrast sweeps, a public Storybook.
+8. Trim pm-tools to the kept tools only.
+
+**Guardrails (the Nov 25 lesson: too fast and too broad failed):** at most 3 lanes; at most 2 open PRs per lane; no new ideas enter (they go to the ideas list); each lane ends on its done test, not on a date; merge on green daily.
 
 ## Per product: scope and done test
 
