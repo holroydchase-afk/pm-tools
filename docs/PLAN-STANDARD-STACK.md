@@ -1,6 +1,6 @@
 # Plan: convert every storefront product to the standard stack
 
-Chase, Nov 28: convert all products, one at a time, to Building Blocks, React, TypeScript and the backends that fit (Supabase, Expo, Backblaze), and do not veer from the plan until it is done. This is the studio's single focus. Status: **approved Nov 28: three lanes, same plan. Updated Nov 30** for the state of Building Blocks (below). Lane A is closed out except `/chat`, the v0.1.0 tag and the phone proof; lane B (Hearth) is mostly done by Hearth's own threads.
+Chase, Nov 28: convert all products, one at a time, to Building Blocks, React, TypeScript and the backends that fit (Supabase, Expo, Backblaze), and do not veer from the plan until it is done. This is the studio's single focus. Status: **run mode changed Nov 30 (Chase): one product at a time, the way Hearth was done, until each is up to snuff; stack review per product; everything that can or should be React Native or React web, the portfolio eventually.** The three-lane section below is superseded; sizes and dependencies still hold.
 
 Builds on `plans/2026-11-25-react-migration-plan.md` and `-phases.md` (Phase 1, 6, 7, 9), `audit/2026-11-27-industry-standards-gap-list.md`, `audit/2026-11-24-architect-building-blocks.md` and the `building-blocks` repo (PRs 1 to 3 merged). Nothing here redoes those; it puts them in one serial order with a done test each.
 
@@ -36,7 +36,44 @@ Builds on `plans/2026-11-25-react-migration-plan.md` and `-phases.md` (Phase 1, 
 
 Step order is the priority order. Run mode (serial or up to three lanes) is below; within a lane, step N+1 waits for step N's done test. Chase can reorder only through a decision card.
 
-## Run in parallel (Chase, Nov 28: "recommend ways to run in parallel and expedite")
+## Run mode and stack review (Chase, Nov 30)
+
+Chase: "approach it like Hearth: one product at a time until all are up to snuff", look at each product's stack to make sure it is the right one, put everything in React Native or React web that can or should be, the portfolio eventually, and show the studio builds for quality and scale. This replaces the three lanes. The lane section stays below as history; sizes and dependencies in the Nov 30 table still hold.
+
+### How each product is done (the Hearth way)
+1. **Stack review first** (staff-pm with architect): is this the right stack, what moves to React Native or web, what stays and why. Written in the repo, one page.
+2. Spec, failing tests, build, 3x green, PR with an `Agents:` line.
+3. **Up to snuff** = SS-1..7 pass **and** the evidence pack exists: a short "How it's built" with real numbers from CI (tests, coverage, RLS or contract tests, Lighthouse and bundle size for web, accessibility checks, offline and scale behaviour where relevant).
+4. Chase signs off, then the next product starts. Nothing else is built meanwhile; new ideas wait in the ideas list.
+
+### Stack review: first read (Nov 30, to confirm per product)
+
+| Product | Today | Right stack | Moves to React / RN? |
+|---|---|---|---|
+| Hearth | Expo RN, TypeScript, Supabase, Backblaze, web demo via Expo web | Same. Phone app is the product; web export stays for the demo and e2e | Already there |
+| ccwatts | TypeScript monorepo: pure core, Node CLI, MCP server, plugin, static web page built by `tsx` | CLI, core and MCP stay Node TypeScript (a CLI is not a React Native job). Playground becomes React + Vite on the shared tokens | Web page only |
+| Dad app (balzout) | Not built | Expo RN + Supabase (RLS) from `create-app`; Twilio for the daily call or text; Expo web export if the family wants a browser view | New build, native first |
+| MVP-o-matic | Plan only; v1 targets static on-device MVPs previewed as a private Artifact | Generates Expo apps from `create-app` (web export as the preview) so every MVP is already on the standard stack | Yes, by construction |
+| pm-tools | Node TypeScript scripts, templates, hidden hand-written HTML apps | Scripts stay Node TypeScript. Any tool that stays visible (e.g. Stakeholder Twins) becomes React + Vite on the tokens | Visible tools only |
+| studio-agents | Node scripts, markdown agents, CI templates | No UI, so no React. Node TypeScript with strict lint and the `create-app` CI files | No |
+| Portfolio | Python `build.py` writes static HTML | React with prerendered static output. See open call S2 | Yes, last |
+
+### Open stack calls (decide with Chase when the product comes up)
+- **S1, web for apps:** use Expo web export (react-native-web) so one codebase gives the phone app and the browser demo. Default yes.
+- **S2, web for content sites (ccwatts playground, portfolio):** (a) React + Vite with prerender, light, tokens only, or (b) Expo Router static export, which puts Building Blocks components on the site itself and dogfoods the library, at the cost of a heavier bundle. Default: (a) for ccwatts now; spike (b) against (a) for the portfolio with Lighthouse and bundle numbers, then choose.
+- **S3, backend:** Supabase where a server is needed, Backblaze for media, Expo EAS for builds. No new vendor.
+- **S4, language:** TypeScript everywhere; Python only in hidden Charlie.
+
+### Order, one at a time
+1. **Hearth** finishes (its own cleanup: fake runner, `packages/visibility`, strict lint, `expo-doctor`, Prettier, typed env), then the evidence pack. Sign-off.
+2. **ccwatts** (already in flight, tokens taken in). Playground to React + Vite, lint to zero, Prettier, evidence pack.
+3. **Dad app (balzout).** Its spec and schema can be written with Chase meanwhile (that is Chase's time, not a build); the UI starts after step 2 on `create-app` once a generated app is proven in Expo Go.
+4. **MVP-o-matic**, after `/chat` lands in Building Blocks.
+5. **pm-tools** tools, then 6. **studio-agents**, then 7. **Portfolio** last, behind the release train and Chase's go.
+
+Sizes per product are in the Nov 30 table; running serially the elapsed time is the sum (16 to 24 agent days, about 3 to 4 weeks) rather than two weeks. That is the price of the one-at-a-time rule.
+
+## Superseded Nov 30: run in parallel (Chase, Nov 28)
 
 Serial was Chase's first ask; the dependency map shows only a few real dependencies, so three lanes can run at once without the pile-up that hurt before. Each lane is its own repo and thread, so nothing collides. Lanes talk only through building-blocks `intake` issues (the existing rule), never by editing each other's repos.
 
