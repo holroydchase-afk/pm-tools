@@ -36,6 +36,19 @@ Builds on `plans/2026-11-25-react-migration-plan.md` and `-phases.md` (Phase 1, 
 
 Step order is the priority order. Run mode (serial or up to three lanes) is below; within a lane, step N+1 waits for step N's done test. Chase can reorder only through a decision card.
 
+## Review team findings, folded in (Nov 30)
+
+Four read-only reviews (architect, staff-pm, qa-tdd, positioning) read this plan. Verdict: go with changes. Folded in:
+
+1. **Job-hunt checkpoint (PM-R1, P0).** Add a dated checkpoint, proposed Dec 14: before then the portfolio shows Hearth and ccwatts as finished plus a "How it's built" page; the full Next.js rebuild stays last. Chase sets the date.
+2. **Sizes in real time (PM-R2).** The 16 to 24 days are agent days. With Chase's review and merge calls at about an hour a night, expect 6 to 10 weeks elapsed, not 3 to 4; the staff PM says 8 to 12. Treat every date as Chase-gated.
+3. **Testable stop rule (PM-R3, PM-R4, QA-R6).** Before a product starts, set its numbers (coverage floor, Lighthouse and bundle budget for web, axe clean, RLS or contract test command for backends). Each product has a 2-week timebox, then it ships at current quality. The evidence pack is a CI-generated `docs/EVIDENCE.json` with links to real run URLs, never hand-typed. Credible: test and RLS counts with an enforced floor, flake rate over N runs, Lighthouse and axe scores, bundle budget, cold start on a mid-range phone, backend p95 at a stated row count. Vanity: lines of code, agent days, PR counts, tests without assertions.
+4. **Mechanical done tests (QA-R1..R5).** Write `check-standard-stack.mjs` (one command, SS-1..7 pass or fail per repo), plus `prettier --check` in CI, a check that every `uses:` is a SHA, and a 3x test loop. Hearth has only a writing `format` script today; ccwatts and building-blocks have no Prettier check. Note: the QA and architect reviewers read local checkouts that were stale for building-blocks; I verified `origin/main` directly and its HANDOFF records gitleaks, CodeQL, audit and SHA-pinned Actions (Nov 27), so QA-R1 and ARCH-R1 are likely stale there. The script will settle it.
+5. **How Building Blocks is consumed (ARCH-R2, ARCH-R4).** The package is `private` at 0.0.0 with raw `.ts` exports, so pick the mode before the dad app: a git dependency on the v0.1.0 tag (default) or a built `dist`. ccwatts holds a synced copy of `tokens.json` and `themes.css` (RPG-1..4), not an npm import; keep it that way and keep React Native out of its runtime.
+6. **Claims discipline (POS-R1..R10).** Say "tested, accessible, built on one shared library" per product with the product named and the date; say "scale" only for a product with a measured load or offline result; never "all products on one stack" until each passes SS-1..7; "Building Blocks, extracted from Hearth, adopted by N" with N counted from merged imports; dad app and MVP-o-matic stay under "building"; do not publish agent-day estimates; do not claim `create-app` works until the Expo Go phone proof is done. Lead with Hearth. The Nov 25 "too broad, too fast" lesson is the story for why it is one product at a time.
+7. **Order tweaks (PM-R5, PM-R6).** Write the dad app spec during Hearth and ccwatts, build after the CI pass. Fold studio-agents and pm-tools into one CI-and-tools pass. MVP-o-matic leaves the active order until `/chat` exists.
+8. **Open:** licence of the messenger and visibility code now under MIT in Building Blocks (Hearth had them AGPL): Chase's call to finish (ARCH-R3).
+
 ## Run mode and stack review (Chase, Nov 30)
 
 Chase: "approach it like Hearth: one product at a time until all are up to snuff", look at each product's stack to make sure it is the right one, put everything in React Native or React web that can or should be, the portfolio eventually, and show the studio builds for quality and scale. This replaces the three lanes. The lane section stays below as history; sizes and dependencies in the Nov 30 table still hold.
@@ -60,7 +73,7 @@ Chase: "approach it like Hearth: one product at a time until all are up to snuff
 
 ### Open stack calls (decide with Chase when the product comes up)
 - **S1, web for apps:** use Expo web export (react-native-web) so one codebase gives the phone app and the browser demo. Default yes.
-- **S2, web for content sites (ccwatts playground, portfolio):** (a) React + Vite with prerender, light, tokens only, or (b) Expo Router static export, which puts Building Blocks components on the site itself and dogfoods the library, at the cost of a heavier bundle. Default: (a) for ccwatts now; spike (b) against (a) for the portfolio with Lighthouse and bundle numbers, then choose.
+- **S2, web for content sites** (Chase, Nov 30: a phone-app framework on a website would look inexperienced): right tool per surface. ccwatts playground on React + Vite (small, interactive). Portfolio on Next.js static export, the recognised React choice for a public, search-and-preview site, confirmed with a Lighthouse and bundle check at that step. Building Blocks is used on the web for design tokens only, not the phone components. Expo Router static is dropped.
 - **S3, backend:** Supabase where a server is needed, Backblaze for media, Expo EAS for builds. No new vendor.
 - **S4, language:** TypeScript everywhere; Python only in hidden Charlie.
 
