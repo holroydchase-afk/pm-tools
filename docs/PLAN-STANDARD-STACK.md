@@ -1,6 +1,6 @@
 # Plan: convert every storefront product to the standard stack
 
-Chase, Nov 28: convert all products, one at a time, to Building Blocks, React, TypeScript and the backends that fit (Supabase, Expo, Backblaze), and do not veer from the plan until it is done. This is the studio's single focus. Status: **approved Nov 28: three lanes, same plan** (Chase tapped the run-mode card). Lanes A, C and D start now; lane B (Hearth) starts when Chase says Hearth is done.
+Chase, Nov 28: convert all products, one at a time, to Building Blocks, React, TypeScript and the backends that fit (Supabase, Expo, Backblaze), and do not veer from the plan until it is done. This is the studio's single focus. Status: **approved Nov 28: three lanes, same plan. Updated Nov 30** for the state of Building Blocks (below). Lane A is closed out except `/chat`, the v0.1.0 tag and the phone proof; lane B (Hearth) is mostly done by Hearth's own threads.
 
 Builds on `plans/2026-11-25-react-migration-plan.md` and `-phases.md` (Phase 1, 6, 7, 9), `audit/2026-11-27-industry-standards-gap-list.md`, `audit/2026-11-24-architect-building-blocks.md` and the `building-blocks` repo (PRs 1 to 3 merged). Nothing here redoes those; it puts them in one serial order with a done test each.
 
@@ -83,7 +83,28 @@ Real dependencies that stay: `create-app` before the dad app UI; `/chat` before 
 
 **7. Portfolio site** (`holroydchase-afk.github.io`). Scope: React + Vite prerendered static build, port pages one at a time, keep the existing CI checks (no animation on the greeting, no third-party hosts). Done when: parity per page, Lighthouse and axe in CI, SS-1..5 and SS-7 pass. Ships through the release train with Chase's go.
 
-## Rough effort
+## Dependent plans and updated sizes (Nov 30)
+
+Building Blocks (MIT, `@holroyd/building-blocks`) is ready to use. Verified on `main` today: `/native` (tokens, ten themes, components, kit gaps, BottomSheet, tiles), `/platform`, `/app-kit` (state, fakes, fake runner, errors, `parseStored`, `withTimeout`), `/crypto`, `/media`, `/media-cache`, `/upload`, `/messenger`, `/visibility` (SQL and conformance kit), on-device Storybook, and `create-app` (generated app with CI, CodeQL, gitleaks, ESLint, Prettier, jest). Not on `main` yet: **`/chat`** (spec exists, nothing built), the `v0.1.0` tag, `docs/GETTING-STARTED.md`, CI proof that a generated app bundles for web, and a generated app booting in Expo Go on a phone (not yet proven). Rule for every plan below: file changes to Building Blocks as `intake` issues in `building-blocks`, never edit it from another project; pin to `v0.1.0` once it exists, `main` until then.
+
+| Plan | Depends on (Building Blocks) | Still blocked on | Old size | New size | Why it moved |
+|---|---|---|---|---|---|
+| **Building Blocks** | none | `/chat`, tag, GETTING-STARTED, phone proof (a person) | 2 to 3 d | **1 to 2 d** (+2 d for `/chat`) | Kit gaps, helpers, fake backend, `create-app` are all merged |
+| **Hearth** (lane B) | everything above, already imported by Hearth threads | Hearth's tail: fake runner switch, delete its `packages/visibility`, strict lint, `expo-doctor`, Prettier, typed env | 2 to 3 d | **1 to 2 d** | Imports done; only cleanup left. `app/**` merges still wait for Chase |
+| **Dad app (balzout)** (lane D) | `create-app` (needs `--supabase` option, planned), `/visibility` for who-sees-what, `/app-kit` fakes and errors, `/native` components, `/upload` if photos | Spec and Chase's first-release answer; Expo Go phone proof | 6 to 8 d | **4 to 6 d** | Starter, visibility core and fakes exist; only the product screens and its schema are new |
+| **MVP-o-matic** | `create-app` (done), fake backend and runner (done), `/chat` (not built) | `/chat` for chat-first apps | 3 to 4 d | **2 to 3 d** | Generator can point at `create-app` today; chat hook waits for `/chat` |
+| **ccwatts** (lane C) | tokens.json and themes.css only (already taken in, RPG-1..4 merged) | nothing | 2 d | **1.5 to 2 d** | Tokens landed; React playground parity, 29 lint warnings, Prettier remain. Use tokens and CSS, not React Native components, unless Chase wants react-native-web |
+| **pm-tools tools** | tokens for any web tool; `create-app` CI files as the template | Chase picks which tools stay visible | 1 to 2 d | **1 to 2 d** | Unchanged |
+| **studio-agents** | `create-app/template` workflows are the CI template | nothing | 1 to 2 d | **0.5 to 1 d** | Copy and sync the generated app's CI, ESLint and Prettier files instead of writing a new template |
+| **Portfolio site** | tokens; pattern from ccwatts | ccwatts done, Chase's go and the release train | 4 to 5 d | **3 to 4 d** | Tokens and the React + Vite pattern are proven first by ccwatts |
+
+**Dependency graph.** Building Blocks `v0.1.0` and `/chat` come first. Then `create-app` feeds the dad app and MVP-o-matic; `/chat` feeds only the MVP-o-matic chat hook; tokens feed ccwatts, pm-tools web tools and the site; the site waits for ccwatts. Hearth depends on nothing new. Nothing else waits on Hearth.
+
+**Updated total: 16 to 24 agent days** (was 20 to 28), about 2 weeks on the critical path (`create-app` phone proof, then dad app UI, then MVP-o-matic chat hook).
+
+**Next actions.** (1) A person opens a generated app in Expo Go to clear the one unproven item. (2) Build `/chat` in building-blocks, the only missing block anything depends on. (3) Dad app: spec and schema now, UI on `create-app` after the phone proof. (4) Lane C: ccwatts playground, then sync `create-app`'s CI files to studio-agents. (5) Site last, on Chase's go.
+
+## Rough effort (Nov 28 sizes; the Nov 30 table above supersedes it)
 
 Counted in agent working days (one thread, test-first, reviewed), a guess to recalibrate after step 1.
 
