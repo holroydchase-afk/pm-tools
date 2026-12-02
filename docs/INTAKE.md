@@ -51,6 +51,8 @@ Twenty-three intakes were open across pm-tools, studio-agents and the portfolio.
 3. **Portfolio intakes batch into one PR per night.** Live-site changes ride the release train, so Product Studio picks up every open portfolio intake in one run and ships one PR that says `Closes #a, #b, #c`. Label it for release so the nightly run (1:17 AM Eastern) ships it once it is green; drafts and do-not-merge PRs are held.
 4. **The Intake check closes what is done or moot.** Each run closes finished, superseded or moot intakes with a comment (reopenable), and labels any intake older than 7 days `stale` so the digest shows it. Hidden products (the Nov 25 prune) count as moot.
 
+The nightly validate-and-pick-up job, with the audit rules and a ready-to-paste prompt for any project, is in [INTAKE-NIGHTLY.md](INTAKE-NIGHTLY.md).
+
 ## The paste (once per project)
 Chase pastes this into each project's chat once. It schedules the routine and switches the project to filing intakes as issues. The same text lives in Chase's thread; keep the two in sync.
 
