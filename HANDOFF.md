@@ -16,6 +16,13 @@ _Read this before starting work on this repo. Update it in the same commit whene
 
 Updated: 2026-11-19 (board sweep of old threads; Studio standard: ONBOARDING paste points at studio-agents docs/studio-standard.md; ONBOARDING: cloud setup-script line merged; PR queue rule: PR QUEUE block in the project-instructions paste and STUDIO-STATUS; intro by role in TONE; Studio Console PMT-M3 scoped in PLAN.md; demo banner standard DEMO-BAR: slim Demo bar with a push-down drawer; intakes as GitHub issues, docs/INTAKE.md; story-keeper agent in ONBOARDING and the project-instructions paste; STACK.md: Role Radar on TypeScript; open-PR cleanup; STUDIO-STATUS refreshed; shared messenger library STU-DEC-1, AGPL-3.0, merged; security audit and kit merged; TypeScript: scripts and tests are .ts; studio refresh: agents by default in this repo; ONBOARDING: agents forced by CI, one refresh paste for every product; studio architect agent: ONBOARDING row, STACK.md gate; STACK.md: API row with GraphQL as an option; STUDIO-STATUS: Role Radar and Hearth demos, ccwatts intake, Charlie and Crew Clock; night shift: demo bar rename, 44px back link)
 
+## Plan to a 9 of 10 pipeline (Dec 1)
+- Chase: Building Blocks, MVP-o-matic and agents are at 2 to 4 of 10 against a hiring-manager bar; base kit targets mainstream consumers, Easy view becomes a Hearth-only opt-in layer. Done: `docs/PLAN-9-OF-10.md` (six workstreams ranked by impression per token, caps, stop points, cut list).
+- In progress: W1 (re-aim the grader and rerun the v1-to-v2 pairwise) and W2 (Easy view out of the base) in the Building Blocks thread.
+- Exact next step: Building Blocks thread writes the persona rubric, freezes it, reruns the pairwise; Chase marks the 20 blind pairs on one card.
+- Decisions to review: Apple 44 pt and Material 48 dp are unverified (pages need scripts); W6 portfolio rows wait for the Polish Freeze to lift.
+- Portfolio / public presence: none. Docs only.
+
 ## Plan: one product at a time, stack review (Nov 30)
 - Chase: do it like Hearth, one product at a time until up to snuff; check each product's stack; everything that can or should be React Native or web, the portfolio eventually; show quality and scale. Done: `docs/PLAN-STANDARD-STACK.md` has the run mode, per-product stack review (first read) and the "up to snuff" evidence pack. Three lanes are superseded.
 - In progress: Hearth finishes first, ccwatts in flight second. Dad app spec only until ccwatts is signed off.
