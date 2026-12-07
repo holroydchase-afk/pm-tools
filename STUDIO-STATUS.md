@@ -9,6 +9,7 @@ Before asking Chase to do something, check this file and the repo's own `HANDOFF
 **New project?** Start with [docs/ONBOARDING.md](docs/ONBOARDING.md): the two pastes, repo setup, the studio agents and when to use them, the recruiter-ready bar, shifts and the story log.
 
 ## In progress
+- Repo rename and consolidation (Dec 7): `persona-twins` is now `stakeholder-twins` (studio-agents refs fixed). Chase renames the account to `chaseholroyd` tonight or tomorrow, then repos consolidate; the ref checklist and recommended grouping are in `docs/REPO-CONSOLIDATION-CHECKLIST.md`. Nothing executed yet.
 - Hearth hand-over to Building Blocks (Chase's calls Nov 26; building-blocks issue 4, Hearth intake #192): Hearth is the source of truth and nothing generic stays in Hearth. Done: `/native`, `/platform`, sealed web session store, `/app-kit` format helpers, ErrorBoundary and nav context (building-blocks PRs 1-3). Queue, one PR each: neutral components (BackButton, MenuLine, Field underline, FaceTile, AddTile, PostcardStamp, photo look helpers), media and upload platform pieces, runtime and fake-runtime pattern, error messages, problem log and error report, then Hearth's import PRs after a re-diff. Hearth side: the Hearth thread; library side: the Building Blocks thread.
 
 ## Done
