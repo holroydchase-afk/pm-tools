@@ -7,6 +7,16 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    # Majors blocked upstream (Dec 7): eslint-plugin-react-native@5 peers eslint <=9 and
+    # typescript-eslint@8 peers typescript <6.1, so `npm ci` fails on eslint 10 / typescript 7.
+    # Remove these when those packages publish support.
+    ignore:
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
