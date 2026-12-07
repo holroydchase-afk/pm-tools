@@ -18,6 +18,10 @@ Updated: 2026-11-19 (board sweep of old threads; Studio standard: ONBOARDING pas
 
 ## Dependabot sweep (Dec 7)
 Done: every open Dependabot PR was red. Causes: the handoff check (bump PRs don't touch HANDOFF.md) and, in pm-tools, `npm ci` failing on majors blocked upstream (eslint-plugin-react-native@5 peers eslint <=9; typescript-eslint@8 peers typescript <6.1). Dependabot now ignores eslint, @eslint/js and typescript majors here (`.github/dependabot.yml`); PRs #82, #95, #96 are closed as superseded. Next: drop the ignores when those plugins publish support.
+## Rename check and repo consolidation checklist (Dec 7)
+- Dec 7 sweep: `persona-twins` is now `stakeholder-twins` (refs fixed in studio-agents); `portfolio` is the Oct 21 rename to `holroydchase-afk.github.io`. Chase has not renamed the account yet; he will rename to `chaseholroyd` and consolidate tonight or tomorrow.
+- Done: `docs/REPO-CONSOLIDATION-CHECKLIST.md` (grouping from Chase's rule: own repo only if an agent needs it or a PM or engineer would fork it; 7 public repos recommended, ref inventory, post-rename fix-up list). Nothing executed.
+- Next: Chase renames, says "renamed"; one scripted fix-up pass; then consolidate. Decisions to review: grouping, keep history or start fresh, charlie and crew-clock placement.
 
 ## Mentor personas for plan review (Dec 3)
 Done: `docs/reviewers/staff-pm-mentor.md` and `principal-engineer-mentor.md` added, README table updated. They are used by the studio-agents skill `plan-sanity-check` (separate PR there). In progress: studio-agents PR for the skill and checker. Next step: after that PR merges, run the check on most plans Dec 4 to Dec 11 (learning week), then one card to Chase. Decisions to review: none. Blockers: none.
