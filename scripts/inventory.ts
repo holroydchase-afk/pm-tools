@@ -62,7 +62,7 @@ export function validate(reg: Registry): string[] {
   return errs;
 }
 
-const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
+const cell = (s: string) => s.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\n/g, " ");
 
 export function render(reg: Registry): string {
   const name = new Map<string, string>([...reg.pieces, ...reg.experiments].map((x) => [x.id, x.name]));

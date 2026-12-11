@@ -71,6 +71,12 @@ test("render lists every piece and orders the experiment map habit to chaos", ()
   assert.equal(render(base()), md, "deterministic");
 });
 
+test("render escapes backslashes and pipes so a cell cannot break the table", () => {
+  const r = base();
+  r.pieces[0]!.summary = "a\\|b";
+  assert.ok(render(r).includes("a\\\\\\|b"));
+});
+
 test("merge puts a private registry on top of the public one and keeps cross links valid", () => {
   const priv: Registry = { visibility: "private", asOf: "2026-12-12", experiments: [], pieces: [
     { id: "p", name: "Priv", kind: "doc", repo: "r2", path: "x.md", status: "research", summary: "Private notes.", combinesWith: ["a"], visibility: "private" }] };
