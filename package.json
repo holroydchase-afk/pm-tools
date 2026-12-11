@@ -14,7 +14,8 @@
     "feed:sample": "node scripts/build-sample-feed.ts",
     "hooks": "git config core.hooksPath .githooks",
     "test:e2e": "node --test \"tests/e2e/*.e2e.ts\"",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "inventory": "node scripts/inventory.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

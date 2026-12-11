@@ -1,0 +1,608 @@
+{
+  "visibility": "public",
+  "asOf": "2026-12-11",
+  "pieces": [
+    {
+      "id": "agent-team",
+      "name": "Studio agent team (10 agents)",
+      "kind": "agent",
+      "repo": "studio-agents",
+      "path": "plugins/studio/agents",
+      "status": "merged",
+      "summary": "staff-pm, qa-tdd, engineer, ux-reviewer, privacy-security, architect, release-captain, positioning, story-keeper, orchestrator: the one-task-in-order pipeline every repo runs.",
+      "combinesWith": [
+        "pipeline-skill",
+        "eval-pipeline",
+        "mvp-driver"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "skills-review",
+      "name": "Review skills (review-rounds, ux-review, plan-sanity-check, recruiter-review, triage-report)",
+      "kind": "skill",
+      "repo": "studio-agents",
+      "path": "plugins/studio/skills",
+      "status": "merged",
+      "summary": "Repeatable review loops: numbered rounds until nothing at P2, mentor plan checks, hiring-panel reads, issue triage.",
+      "combinesWith": [
+        "agent-team",
+        "reviewer-personas"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "skills-ops",
+      "name": "Ops skills (digest, night-prep, focus-check, onboard, staff-pm, story-and-positioning, v1-to-v2)",
+      "kind": "skill",
+      "repo": "studio-agents",
+      "path": "plugins/studio/skills",
+      "status": "merged",
+      "summary": "Daily digest, night shift prep, the procrastination check, project onboarding, story log, and the v1-to-v2 improvement cycle.",
+      "combinesWith": [
+        "agent-team",
+        "intake-nightly"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "pipeline-skill",
+      "name": "Agent pipeline (pipeline-run)",
+      "kind": "tool",
+      "repo": "studio-agents",
+      "path": "tools/pipeline-run.mjs",
+      "status": "merged",
+      "summary": "Runs one task through staff-pm, tests-pre, build, verify, pr with a ledger, stop rules and a merge class.",
+      "combinesWith": [
+        "agent-team",
+        "mvp-driver",
+        "eval-pipeline"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "eval-pipeline",
+      "name": "Shared eval pipeline",
+      "kind": "eval",
+      "repo": "studio-agents",
+      "path": "tools/eval-pipeline.mjs",
+      "status": "merged",
+      "summary": "Blind pairwise judging in both orders, sign test and Wilson interval, held-out sets; the common spine for agent evals.",
+      "combinesWith": [
+        "evalpm",
+        "agent-team",
+        "run-record"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "evalpm",
+      "name": "EvalPM",
+      "kind": "eval",
+      "repo": "studio-agents",
+      "path": "evalpm",
+      "status": "merged",
+      "summary": "Does your agent beat plain Claude, or does it only feel better? Offline demo, per-task results with uncertainty shown, plain Node, no dependencies.",
+      "combinesWith": [
+        "eval-pipeline",
+        "taste-sheet"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "mvp-driver",
+      "name": "MVP-o-matic runner",
+      "kind": "engine",
+      "repo": "studio-agents",
+      "path": "tools/mvp-*.mjs",
+      "status": "merged",
+      "summary": "Turns a brief into a built app inside a confined sandbox with stage gates, spend caps and run receipts (Opus plan/review, Sonnet build).",
+      "combinesWith": [
+        "pipeline-skill",
+        "mvp-front-door",
+        "agent-team"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "mvp-front-door",
+      "name": "MVP-o-matic front door app",
+      "kind": "app",
+      "repo": "studio-agents",
+      "path": "apps/front-door",
+      "status": "pr",
+      "summary": "Expo app where an idea is typed in and a run is started; settings step merged on a fake runner, polish continuing.",
+      "combinesWith": [
+        "mvp-driver"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "agent-runner",
+      "name": "Agent runner and protocols",
+      "kind": "tool",
+      "repo": "studio-agents",
+      "path": "tools/agent-*.mjs",
+      "status": "merged",
+      "summary": "Tool-loop runner with guarded protocol messages and memory; copied into abundance-town and mvp-sandbox.",
+      "combinesWith": [
+        "agent-team",
+        "mvp-driver"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "run-record",
+      "name": "Run receipts and scorecard",
+      "kind": "tool",
+      "repo": "studio-agents",
+      "path": "tools/{run-receipt,pm-receipts,stamp-run,studio-scorecard}.mjs",
+      "status": "merged",
+      "summary": "Run receipts, agent scorecard and cost per valid outcome: the evidence layer for claims about agents.",
+      "combinesWith": [
+        "eval-pipeline",
+        "agent-team"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "portfolio-drift",
+      "name": "Portfolio drift action",
+      "kind": "tool",
+      "repo": "studio-agents",
+      "path": "actions/portfolio-drift",
+      "status": "merged",
+      "summary": "Checks the portfolio site still matches what the repos actually ship.",
+      "combinesWith": [
+        "portfolio-site"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "studio-standard",
+      "name": "Studio standard and session rules",
+      "kind": "doc",
+      "repo": "studio-agents",
+      "path": "docs/studio-standard.md",
+      "status": "merged",
+      "summary": "The merged Product Studio and Hearth working rules, factory rulebook and design rules every repo follows.",
+      "combinesWith": [
+        "agent-team",
+        "onboarding-kit"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "build-slate",
+      "name": "Build Slate",
+      "kind": "app",
+      "repo": "pm-tools",
+      "path": "apps/build-slate.html",
+      "status": "merged",
+      "summary": "Product tracker app; demo build runs on sample data.",
+      "combinesWith": [
+        "roadmap-app"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "roadmap-app",
+      "name": "Roadmap",
+      "kind": "app",
+      "repo": "pm-tools",
+      "path": "apps/roadmap.html",
+      "status": "merged",
+      "summary": "Roadmap cards app; demo build runs on sample data.",
+      "combinesWith": [
+        "build-slate"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "pm-templates",
+      "name": "PM templates",
+      "kind": "doc",
+      "repo": "pm-tools",
+      "path": "templates",
+      "status": "merged",
+      "summary": "Generic HANDOFF, PLAN, TRACKER, DECISION-LOG, PERSONA-CHECK, GATE-REVIEW, UAT-LOG and interview flashcards to copy into a product repo.",
+      "combinesWith": [
+        "onboarding-kit",
+        "studio-standard"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "onboarding-kit",
+      "name": "Onboarding kit",
+      "kind": "doc",
+      "repo": "pm-tools",
+      "path": "docs/ONBOARDING.md",
+      "status": "merged",
+      "summary": "How a new project joins the studio: checks, one setup PR, shifts, story log.",
+      "combinesWith": [
+        "studio-standard",
+        "pm-templates"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "intake-nightly",
+      "name": "Intake issues and nightly job",
+      "kind": "tool",
+      "repo": "pm-tools",
+      "path": "docs/INTAKE-NIGHTLY.md",
+      "status": "merged",
+      "summary": "Cross-project asks as labeled GitHub issues, audited nightly (report-only until Chase's go).",
+      "combinesWith": [
+        "skills-ops"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "reviewer-personas",
+      "name": "Reviewer personas",
+      "kind": "doc",
+      "repo": "pm-tools",
+      "path": "docs/reviewers",
+      "status": "merged",
+      "summary": "Staff PM and principal engineer mentors, hiring manager, recruiter on a phone, least-tech-savvy user.",
+      "combinesWith": [
+        "skills-review",
+        "taste-sheet"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "private-check",
+      "name": "Privacy scan for public repos",
+      "kind": "tool",
+      "repo": "pm-tools",
+      "path": "scripts/check-private.ts",
+      "status": "merged",
+      "summary": "Pattern scan that blocks emails, keys and personal data before commit; also used to validate this inventory.",
+      "combinesWith": [
+        "agent-team"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "taste-sheet",
+      "name": "Taste sheet and taste marks",
+      "kind": "eval",
+      "repo": "pm-tools",
+      "path": "docs/PLAN-9-OF-10.md",
+      "status": "merged",
+      "summary": "Daily yes/not-yet marks on screens to calibrate a grader against a staff-PM bar (the data itself is private).",
+      "combinesWith": [
+        "evalpm",
+        "reviewer-personas"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "hearth-app",
+      "name": "Hearth app",
+      "kind": "app",
+      "repo": "hearth",
+      "path": "app",
+      "status": "merged",
+      "summary": "Expo app for private family photo sharing with explicit audiences, upload queue and media pipeline.",
+      "combinesWith": [
+        "hearth-backend",
+        "hearth-messenger",
+        "hearth-visibility"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "hearth-backend",
+      "name": "Hearth backend",
+      "kind": "engine",
+      "repo": "hearth",
+      "path": "backend",
+      "status": "merged",
+      "summary": "Supabase RLS, RPCs, notification outbox, signed media URLs; the pattern for privacy-first products.",
+      "combinesWith": [
+        "hearth-app",
+        "crew-clock-app"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "hearth-messenger",
+      "name": "Hearth messenger adapter",
+      "kind": "component",
+      "repo": "hearth",
+      "path": "app/src/messenger",
+      "status": "merged",
+      "summary": "Adapter over the shared MLS messenger engine; Crew Clock is the next user.",
+      "combinesWith": [
+        "hearth-app",
+        "crew-clock-app"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "hearth-visibility",
+      "name": "Hearth visibility registry",
+      "kind": "engine",
+      "repo": "hearth",
+      "path": "backend",
+      "status": "merged",
+      "summary": "Per-post audience rules instantiated from the shared visibility core (can_see, narrowing hooks, conformance kit).",
+      "combinesWith": [
+        "hearth-backend"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "hearth-prototype",
+      "name": "Hearth clickable prototype",
+      "kind": "mock",
+      "repo": "hearth",
+      "path": "prototype",
+      "status": "mock",
+      "summary": "Throwaway HTML prototype and Playwright tests used to test with relatives.",
+      "combinesWith": [
+        "hearth-app"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "ccwatts-core",
+      "name": "ccwatts core",
+      "kind": "engine",
+      "repo": "ccwatts",
+      "path": "packages/core",
+      "status": "merged",
+      "summary": "Pure energy model: Claude Code usage to kilowatt-hours as a sourced range with method version.",
+      "combinesWith": [
+        "ccwatts-cli",
+        "methodology"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "ccwatts-cli",
+      "name": "ccwatts CLI",
+      "kind": "tool",
+      "repo": "ccwatts",
+      "path": "packages/cli",
+      "status": "merged",
+      "summary": "Reads local Claude Code logs, counts only, no network; the ccusage for kilowatt-hours.",
+      "combinesWith": [
+        "ccwatts-core"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "ccwatts-web",
+      "name": "ccwatts web playground",
+      "kind": "app",
+      "repo": "ccwatts",
+      "path": "packages/web",
+      "status": "merged",
+      "summary": "Browser playground of the same model, all client side.",
+      "combinesWith": [
+        "ccwatts-core"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "methodology",
+      "name": "ccwatts methodology and params",
+      "kind": "data-source",
+      "repo": "ccwatts",
+      "path": "methodology",
+      "status": "merged",
+      "summary": "Every parameter sourced with value, low, high, label, source and as-of date (CC BY 4.0).",
+      "combinesWith": [
+        "ccwatts-core"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "role-radar",
+      "name": "Role Radar",
+      "kind": "app",
+      "repo": "role-radar",
+      "path": "src",
+      "status": "merged",
+      "summary": "Weekday scan scores roles 0-100 against editable criteria and tracks applications (demo data only; hidden from the storefront).",
+      "combinesWith": [
+        "private-check"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "energy-scanner",
+      "name": "Energy Scanner",
+      "kind": "app",
+      "repo": "energy-scanner",
+      "path": "src",
+      "status": "merged",
+      "summary": "In-browser photo to aura render; nothing leaves the device (half-baked, hidden).",
+      "combinesWith": [
+        "hero-backgrounds"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "charlie-engine",
+      "name": "Charlie",
+      "kind": "engine",
+      "repo": "charlie",
+      "path": "charlie",
+      "status": "merged",
+      "summary": "Circle-of-competence stock ideas, paper trading only; one Python engine also runs in the browser via Pyodide (hidden).",
+      "combinesWith": [
+        "eval-pipeline"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "crew-clock-app",
+      "name": "Crew Clock",
+      "kind": "app",
+      "repo": "crew-clock",
+      "path": "js",
+      "status": "merged",
+      "summary": "Offline-first GPS clock-in PWA with consent records, retention rules and a public demo (hidden).",
+      "combinesWith": [
+        "hearth-backend",
+        "hearth-messenger"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "stakeholder-twins",
+      "name": "Stakeholder Twins",
+      "kind": "app",
+      "repo": "stakeholder-twins",
+      "path": "stakeholder-twins.html",
+      "status": "merged",
+      "summary": "Show screenshots to AI twins (user, customer, skeptic, CFO...) and ask what they think; hypotheses, not research.",
+      "combinesWith": [
+        "reviewer-personas",
+        "evalpm"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "hero-backgrounds",
+      "name": "Hero backgrounds",
+      "kind": "component",
+      "repo": "hero-backgrounds",
+      "path": "hero-backgrounds.js",
+      "status": "merged",
+      "summary": "12 animated canvas hero modes in one dependency-free file.",
+      "combinesWith": [
+        "portfolio-site"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "fruit-palettes",
+      "name": "Fruit palettes",
+      "kind": "tool",
+      "repo": "fruit-palettes",
+      "path": "palettes",
+      "status": "merged",
+      "summary": "Cut-open fruit to a five-colour app palette with WCAG AA checks; source of the nine fruit themes.",
+      "combinesWith": [
+        "hero-backgrounds"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "portfolio-site",
+      "name": "chaseholroyd.com",
+      "kind": "app",
+      "repo": "holroydchase-afk.github.io",
+      "path": "tools",
+      "status": "merged",
+      "summary": "The static portfolio, generated by one Python build script; deploys on push to main.",
+      "combinesWith": [
+        "hero-backgrounds",
+        "portfolio-drift"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "ux-toolchain",
+      "name": "UX review toolchain",
+      "kind": "tool",
+      "repo": "studio-agents",
+      "path": "tools/ux-*.mjs",
+      "status": "merged",
+      "summary": "Screenshot capture, rule checks, flows, issue lists, recheck and build eval behind the ux-reviewer agent (54% on 24 real screens at last run).",
+      "combinesWith": [
+        "agent-team",
+        "skills-review"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "quality-gates",
+      "name": "Check scripts (qa, findings, specs, triage, private, plans)",
+      "kind": "tool",
+      "repo": "studio-agents",
+      "path": "tools/check-*.*",
+      "status": "merged",
+      "summary": "Linters for qa reports, findings, specs, triage, story entries, agent runs, pinned actions and plan reviews that CI runs.",
+      "combinesWith": [
+        "agent-team",
+        "private-check"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "release-and-repo-ops",
+      "name": "Release train and repo settings tools",
+      "kind": "tool",
+      "repo": "studio-agents",
+      "path": "tools/{portfolio-drift,release-train,apply-repo-settings,studio-sync,gh-app-token,github-io,merge-check,qa-cycle,qa-run3,product-review,spec-lint,triage-report,top-bar-grade,blind-sheet,eval-miss-cases,eval-miss-score,eval-protocol,feedback-guard,feedback-merge-check,idea-settings,secret-patterns,check-private}.*",
+      "status": "merged",
+      "summary": "Release train, repo settings as code, studio sync, GitHub App tokens, merge checks and the feedback loop guards.",
+      "combinesWith": [
+        "agent-team",
+        "pipeline-skill"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "role-radar-scoring",
+      "name": "Role Radar scoring and tracking",
+      "kind": "engine",
+      "repo": "role-radar",
+      "path": "src",
+      "status": "merged",
+      "summary": "Scoring against criteria, posting parsing, recruiter store, alerts and progress tracking (demo data only).",
+      "combinesWith": [
+        "role-radar"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "site-build-tools",
+      "name": "Portfolio build and demo tools",
+      "kind": "tool",
+      "repo": "holroydchase-afk.github.io",
+      "path": "tools",
+      "status": "merged",
+      "summary": "Page builder, demo generators, share-card maker, prompt sync and site checks.",
+      "combinesWith": [
+        "portfolio-site"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "charlie-build",
+      "name": "Charlie demo build",
+      "kind": "tool",
+      "repo": "charlie",
+      "path": "tools",
+      "status": "merged",
+      "summary": "Builds the static Pyodide demo and checks the site.",
+      "combinesWith": [
+        "charlie-engine"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "showcase-check",
+      "name": "ccwatts showcase check",
+      "kind": "tool",
+      "repo": "ccwatts",
+      "path": "tools/showcase-check",
+      "status": "merged",
+      "summary": "Checks the public showcase against the claims register.",
+      "combinesWith": [
+        "ccwatts-core"
+      ],
+      "visibility": "public"
+    }
+  ],
+  "experiments": []
+}

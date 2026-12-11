@@ -9,6 +9,7 @@ The product management tools Chase runs his studio with: the source of each app,
 - Never force-push, rewrite history or delete branches. Never deploy by hand; Pages deploys from `main` only, so a PR that changes `apps/`, `demo/` or the demo build waits for Chase's go. Other PRs (docs, templates, routines, tests) merge on green, oldest first (Chase, Oct 31).
 - Keep `HANDOFF.md` current in every push.
 - Run `npm test` and `npm run check:private` before every push.
+- **Inventory:** a PR that adds, moves or retires a studio piece updates `docs/inventory/pieces.json` and runs `node scripts/inventory.ts` (public pieces only; private ones go in the private project folder).
 
 ## Layout
 - `apps/`: the real app pages, exactly as published.
