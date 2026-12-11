@@ -21,7 +21,7 @@ Updated: 2026-11-19 (board sweep of old threads; Studio standard: ONBOARDING pas
 - Done: `docs/inventory/pieces.json` (public registry, 44 pieces) renders to `docs/INVENTORY.md` via `node scripts/inventory.ts`; `npm test` fails if the registry is invalid or the Markdown stale; `--scan <dir of clones>` lists registered paths that vanished and new agents, skills or tools nobody listed. Private-repo and project-files pieces plus the experiment map (habit to chaos, effort, checkability, keep/park) live in the private project folder (`inventory/pieces-private.json` and generated `INVENTORY-FULL.md`), merged with `--extends docs/inventory/pieces.json`.
 - Keep it current: a PR that adds, moves or retires a piece edits the registry in the same PR; the nightly tidy runs `--scan` and files gaps.
 - Exact next step: Sunday morning ET the thread posts the step-back card (combinations, experiment map, 1-2 to keep).
-- Decisions to review: the basketball experiment is a placeholder until Chase describes it; verdict calls (keep scoreboard and weather/solar, park the rest) are recommendations.
+- Decisions to review: verdict calls (keep the tornado episode, the active focus, and the forecast scoreboard; park the rest) are recommendations.
 - Portfolio / public presence: none. Docs and a script only.
 
 ## Dependabot sweep (Dec 7)
