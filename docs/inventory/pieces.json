@@ -602,6 +602,48 @@
         "ccwatts-core"
       ],
       "visibility": "public"
+    },
+    {
+      "id": "model-call",
+      "name": "Shared model caller (Gemini, Qwen, Grok)",
+      "kind": "tool",
+      "repo": "studio-agents",
+      "path": "tools/model-call.mjs",
+      "status": "merged",
+      "summary": "One caller for non-Claude models via OpenRouter with a key from the environment, tested offline; the shared way every product reaches other models (PR 264).",
+      "combinesWith": [
+        "agent-runner",
+        "eval-pipeline"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "bbb-skill",
+      "name": "Build/borrow/buy staff-pm specialty",
+      "kind": "skill",
+      "repo": "studio-agents",
+      "path": "docs/product/SPEC-BUILD-BORROW-BUY.md",
+      "status": "merged",
+      "summary": "Staff-pm decides build, borrow or buy for a piece, with a checker and eval cases (not yet scored; PR 261).",
+      "combinesWith": [
+        "agent-team",
+        "eval-pipeline"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "gemini-visual-pass",
+      "name": "Gemini visual pass in every UX review",
+      "kind": "skill",
+      "repo": "studio-agents",
+      "path": "plugins/studio/skills/ux-review",
+      "status": "merged",
+      "summary": "A non-Claude visual review of screenshots is now a default step of the UX review (PR 260).",
+      "combinesWith": [
+        "ux-toolchain",
+        "model-call"
+      ],
+      "visibility": "public"
     }
   ],
   "experiments": []
