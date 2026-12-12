@@ -6,6 +6,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { scanText } from "./private-patterns.ts";
+import { findLicensedAssets } from "./asset-guard.ts";
 
 // The patterns live in a pure module so the feed builder can share them; re-exported for callers.
 export { PATTERNS, scanText } from "./private-patterns.ts";
@@ -27,7 +28,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const deny = loadDenylist(denyPath);
   if (!deny.length) console.warn("check-private: no PRIVATE_DENYLIST loaded; checking generic patterns only.");
   let bad = 0;
-  for (const f of filesToCheck(staged)) {
+  const files = filesToCheck(staged);
+  for (const h of findLicensedAssets(files)) {
+    bad++;
+    console.error(`${h.file}: licensed asset: ${h.reason}`);
+  }
+  for (const f of files) {
     if (!existsSync(f) || /\.(png|jpe?g|gif|webp|ico|woff2?)$/i.test(f) || f === "package-lock.json") continue;
     const text = staged ? execFileSync("git", ["show", ":" + f], { encoding: "utf8" }) : readFileSync(f, "utf8");
     for (const h of scanText(text, deny)) {
