@@ -644,6 +644,33 @@
         "model-call"
       ],
       "visibility": "public"
+    },
+    {
+      "id": "asset-guard",
+      "name": "Asset guard (Megascans and licensed assets)",
+      "kind": "tool",
+      "repo": "pm-tools",
+      "path": "scripts/asset-guard.ts",
+      "status": "merged",
+      "summary": "Check that blocks licensed 3D assets from landing in a public repo; part of check:private (PR 105).",
+      "combinesWith": [
+        "private-check"
+      ],
+      "visibility": "public"
+    },
+    {
+      "id": "gemini-plan-review",
+      "name": "Gemini plan-review tool",
+      "kind": "tool",
+      "repo": "studio-agents",
+      "path": "docs/reviews/gemini-code-review-tools.md",
+      "status": "merged",
+      "summary": "Non-Claude plan and code review through Gemini with secret scan, truncation flag and honest cost (PRs 266-267); plan sanity check now only for big plans, mock-first for visual plans (PR 263).",
+      "combinesWith": [
+        "model-call",
+        "skills-review"
+      ],
+      "visibility": "public"
     }
   ],
   "experiments": []
