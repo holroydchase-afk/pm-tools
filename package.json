@@ -23,10 +23,10 @@
     "eslint": "^9.39.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-native": "^5.0.0",
-    "globals": "^17.15.0",
-    "playwright": "1.66.0",
+    "globals": "^17.15.1",
+    "playwright": "1.66.1",
     "typescript": "~5.9.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.77.0"
   },
   "engines": {
     "node": ">=22.12"
